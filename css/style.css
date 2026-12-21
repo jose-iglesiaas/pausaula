@@ -1,0 +1,289 @@
+:root {
+    --bg-color: #ffff;
+    --secondary-color: #6118f4;
+    --button-hover-color: #420fa9;
+    --header-bg-color: #F8F5FF;
+    --footer-bg-color: #F1EBFF;
+    --font-color: #202020;
+    --border-color: #cac0e2;
+    --first-card-color: #F1EBFF;
+    --second-card-color: #F8F5FF;
+    --third-card-color: #EAE0FF;
+    --first-hover-color: #E7DAFF;
+    --second-hover-color: #EEE7FF;
+    --third-hover-color: #DCCBFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Manrope';
+}
+
+p,
+li,
+button,
+a,
+summary {
+    font-family: 'DM Sans';
+}
+
+p,
+summary {
+    font-size: clamp(0.9375rem, calc(0.88rem + 0.35vw), 1.125rem);
+}
+
+summary {
+    font-weight: 500;
+}
+
+body {
+    color: var(--font-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: var(--header-bg-color);
+}
+
+header>div>img {
+    width: 3rem;
+}
+
+header>div {
+    display: flex;
+    align-items: center;
+}
+
+main {
+    padding: 1rem;
+    flex: 1;
+}
+
+.hero {
+    display: flex;
+    justify-content: center;
+}
+
+.grid-hero {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 4rem;
+}
+
+.grid-hero>img {
+    width: clamp(16rem, 20vw, 80rem);
+}
+
+.grid-hero>div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.grid-hero>div>a,
+header>a {
+    text-decoration: none;
+    margin-top: 0.4rem;
+    background-color: var(--secondary-color);
+    color: var(--bg-color);
+    text-align: center;
+    min-width: clamp(4rem, 10vw, 10rem);
+    padding: 0.4rem;
+    border-radius: 1.3rem;
+    transition: all 0.3s ease;
+    font-size: clamp(0.755rem, calc(0.6rem + 0.20vw), 0.9rem);
+    cursor: not-allowed;
+}
+
+.grid-hero>div>a:hover,
+header>a:hover {
+    background-color: var(--button-hover-color);
+}
+
+.grid-hero>div>h2 {
+    font-size: clamp(3rem, 6.5vw, 4.5rem);
+}
+
+span {
+    color: var(--secondary-color);
+}
+
+.howorks {
+    display: flex;
+    flex-direction: column;
+}
+
+.howorks>h3 {
+    font-size: clamp(1.25rem, calc(1.1rem + 0.8vw), 1.5rem);
+}
+
+.grid-howorks {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.3rem;
+    padding: 1.3rem;
+}
+
+.grid-howorks>article {
+    border: 1px solid var(--border-color);
+    padding: 0.6rem 0.8rem;
+    border-radius: 1.3rem;
+    transition: all 0.3s ease;
+}
+
+.grid-howorks>article>h4 {
+    font-size: clamp(1.25rem, calc(1.1rem + 0.8vw), 1.5rem);
+}
+
+.grid-howorks>article:first-child {
+    background-color: var(--first-card-color);
+}
+
+.grid-howorks>article:first-child:hover {
+    background-color: var(--first-hover-color);
+}
+
+.grid-howorks>article {
+    background-color: var(--second-card-color);
+}
+
+.grid-howorks>article:hover {
+    background-color: var(--second-hover-color);
+}
+
+.grid-howorks>article:last-child {
+    background-color: var(--third-card-color);
+}
+
+.grid-howorks>article:last-child:hover {
+    background-color: var(--third-hover-color);
+}
+
+.ventajas>h3 {
+    font-size: clamp(1.25rem, calc(1.1rem + 0.8vw), 1.5rem);
+}
+
+.grid-ventajas {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 2rem;
+}
+
+.ventaja-item {
+    margin-bottom: 1rem;
+}
+
+.ventaja-item summary {
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+    list-style: none;
+}
+
+.ventaja-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.ventaja-item summary::after {
+    content: "+";
+    color: var(--secondary-color);
+    font-size: 1.5rem;
+}
+
+.ventaja-item[open] summary::after {
+    content: "-";
+}
+
+.final {
+    text-align: center;
+    padding: 2rem 0;
+}
+
+footer {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    font-size: clamp(0.75rem, calc(0.7rem + 0.15vw), 0.875rem);
+    background-color: var(--footer-bg-color);
+    padding: 1rem;
+}
+
+footer>ul {
+    list-style-type: none;
+}
+
+footer>ul>li>a {
+    text-decoration: none;
+    color: var(--font-color);
+}
+
+footer>a>img,
+footer>a {
+    width: 3rem;
+}
+
+@media (max-width: 768px) {
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    .grid-hero>img {
+        display: none;
+    }
+
+    .grid-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 3rem;
+    }
+
+    .grid-howorks {
+        grid-template-columns: 1fr;
+        padding: 1.3rem;
+    }
+
+    .grid-ventajas {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #120F1A;
+        --secondary-color: #7C3AED;
+        --button-hover-color: #8050F0;
+        --header-bg-color: #1B1626;
+        --footer-bg-color: #241B32;
+        --font-color: #f1e9fd;
+        --border-color: #4A3F5A;
+
+        --first-card-color: #251B34;
+        --second-card-color: #20192E;
+        --third-card-color: #2B1F3D;
+
+        --first-hover-color: #332345;
+        --second-hover-color: #2C223D;
+        --third-hover-color: #39274E;
+    }
+}
