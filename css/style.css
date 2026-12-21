@@ -179,11 +179,9 @@ span {
 
 .grid-ventajas {
     display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
+    grid-template-columns: auto auto;
     gap: 2rem;
 }
-
 .ventaja-item {
     margin-bottom: 1rem;
 }
@@ -286,4 +284,8 @@ footer>a {
         --second-hover-color: #2C223D;
         --third-hover-color: #39274E;
     }
+    .grid-hero>div>a,
+    header>a {
+        color: var(--font-color);
+}
 }
